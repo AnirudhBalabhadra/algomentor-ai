@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoMentor AI - AI-powered DSA Tutor Agent</title>
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span class="logo-text">AlgoMentor <span class="logo-accent">AI</span></span>
+        </div>
+        <p class="tagline">Your DSA Tutor Agent</p>
+      </div>
+
+      <!-- Dashboard Card Widget -->
+      <div class="sidebar-card dashboard-card">
+        <div class="card-title">Learning Dashboard</div>
+        <div class="dashboard-grid">
+          <div class="dash-item">
+            <span class="dash-label">Completed</span>
+            <span class="dash-value" id="dash-completed">0/10</span>
+          </div>
+          <div class="dash-item">
+            <span class="dash-label">Difficulty</span>
+            <span class="dash-value" id="dash-difficulty">Easy</span>
+          </div>
+          <div class="dash-item">
+            <span class="dash-label">Avg Quiz Score</span>
+            <span class="dash-value" id="dash-quiz-score">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Roadmap Card -->
+      <div class="sidebar-card roadmap-card" id="roadmap-card">
+        <div class="card-title">Roadmap Recommender</div>
+        <div class="roadmap-body">
+          <span class="roadmap-lbl">Recommended Next:</span>
+          <div class="roadmap-suggestion" id="roadmap-next-topic">Arrays</div>
+          <button class="btn btn-secondary btn-sm" id="btn-jump-roadmap">Start Topic</button>
+        </div>
+      </div>
+
+      <!-- Strong & Weak Topics -->
+      <div class="sidebar-card memory-card">
+        <div class="card-title">Cognitive Memory</div>
+        <div class="memory-stats">
+          <div class="mem-section">
+            <div class="mem-title strong-title">Strong Areas</div>
+            <div class="mem-list" id="strong-topics-list">None yet</div>
+          </div>
+          <div class="mem-section">
+            <div class="mem-title weak-title">Needs Practice</div>
+            <div class="mem-list" id="weak-topics-list">None yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DSA Topics Navigation -->
+      <div class="topics-navigation">
+        <div class="section-title">DSA Curriculum</div>
+        <nav class="topics-list" id="topics-list-container">
+          <!-- Populated by script.js -->
+        </nav>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="sidebar-footer">
+        <button class="btn btn-danger btn-block" id="btn-end-session">End Study Session</button>
+        <button class="btn btn-text btn-block" id="btn-reset-progress">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <!-- Top Workspace Header -->
+      <header class="workspace-header">
+        <div class="topic-info">
+          <div class="topic-indicator">Active Topic</div>
+          <h1 id="active-topic-title" class="active-topic-title">Arrays</h1>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="workspace-tabs" id="workspace-tabs">
+          <button class="tab-btn active" data-tab="chat">
+            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Tutor Chat
+          </button>
+          <button class="tab-btn" data-tab="practice">
+            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Coding Arena
+          </button>
+          <button class="tab-btn" data-tab="quiz">
+            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            MCQ Quiz
+          </button>
+          <button class="tab-btn" data-tab="review">
+            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Code Reviewer
+          </button>
+        </div>
+      </header>
+
+      <!-- App Error / Warning Banner -->
+      <div id="demo-warning-banner" class="demo-banner hidden">
+        <div class="banner-content">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span id="demo-banner-text">Running in Demo Mode: AI responses are pre-generated. Add your Gemini API Key in the root '.env' file to activate real-time tutoring.</span>
+        </div>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="tab-content-container">
+        
+        <!-- Tab: Chat View -->
+        <section class="tab-pane active" id="pane-chat">
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages-box">
+              <!-- Welcome message populated by JS -->
+            </div>
+            
+            <div class="quick-prompts" id="quick-prompts-row">
+              <button class="prompt-tag" data-prompt="Explain this topic in simple terms with an analogy">💡 Explain Analogies</button>
+              <button class="prompt-tag" data-prompt="Give me a real-world application of this data structure">🌍 Real-world Use Case</button>
+              <button class="prompt-tag" data-prompt="Explain the key operations and their time complexities">⏳ Time Complexity Table</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Practice View -->
+        <section class="tab-pane" id="pane-practice">
+          <div class="practice-container">
+            <div class="practice-problem-desc" id="practice-problem-desc">
+              <div class="pane-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <h3>Ready to Practice?</h3>
+                <p>Click below to generate a coding challenge tailored to your current level.</p>
+                <div class="practice-setup">
+                  <select id="practice-diff-select" class="form-input text-center">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                  </select>
+                  <button class="btn btn-primary" id="btn-generate-practice">Generate Coding Problem</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="practice-coding-area hidden" id="practice-coding-area">
+              <div class="code-workspace">
+                <div class="workspace-header-bar">
+                  <div class="editor-title">Code Editor (JavaScript)</div>
+                  <div class="editor-actions">
+                    <button class="btn btn-text btn-sm" id="btn-practice-hint">Need a Hint?</button>
+                  </div>
+                </div>
+                <textarea id="practice-code-input" class="code-editor-textarea" spellcheck="false" placeholder="Write your function solution here..."></textarea>
+                <div class="workspace-footer-bar">
+                  <button class="btn btn-secondary" id="btn-practice-reset">Reset Code</button>
+                  <button class="btn btn-primary" id="btn-practice-submit">Submit for Code Review</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Quiz View -->
+        <section class="tab-pane" id="pane-quiz">
+          <div class="quiz-container">
+            <div class="quiz-question-box" id="quiz-question-box">
+              <div class="pane-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <h3>DSA MCQ Assessment</h3>
+                <p>Test your conceptual understanding. The engine adapts question levels dynamically.</p>
+                <button class="btn btn-primary" id="btn-start-quiz">Start Topic Quiz</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Code Review View -->
+        <section class="tab-pane" id="pane-review">
+          <div class="review-container">
+            <div class="review-inputs">
+              <h3>Direct Code Analysis</h3>
+              <p class="subtitle">Paste any DSA implementation code below to analyze complexity, find memory leaks, and get refactoring recommendations.</p>
+              
+              <div class="form-group">
+                <label for="review-problem-desc">Problem Description (Optional)</label>
+                <textarea id="review-problem-desc" class="form-input text-area-sm" placeholder="Provide problem constraints or context to improve recommendations..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="review-code-input">Paste Your Code</label>
+                <textarea id="review-code-input" class="form-input code-editor-textarea text-area-md" spellcheck="false" placeholder="// Paste your JS, Python, or C++ code here..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" id="btn-run-review">Analyze & Suggest Optimizations</button>
+            </div>
+
+            <div class="review-results hidden" id="review-results-container">
+              <h3>Tutor Code Feedback</h3>
+              <div class="complexity-metrics">
+                <div class="metric-card">
+                  <span class="metric-label">Time Complexity</span>
+                  <div class="metric-badge" id="review-time-complexity">O(...)</div>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Space Complexity</span>
+                  <div class="metric-badge" id="review-space-complexity">O(...)</div>
+                </div>
+              </div>
+
+              <div class="feedback-card">
+                <div class="feedback-section-title">Bugs & Edge Cases</div>
+                <p class="feedback-text" id="review-bugs-text">Analyzing...</p>
+              </div>
+
+              <div class="feedback-card">
+                <div class="feedback-section-title">Optimization Suggestions</div>
+                <p class="feedback-text" id="review-optimizations-text">Analyzing...</p>
+              </div>
+
+              <div class="feedback-card">
+                <div class="feedback-section-title">Tutor's Review Summary</div>
+                <p class="feedback-text" id="review-summary-text">Analyzing...</p>
+              </div>
+
+              <div class="feedback-card">
+                <div class="feedback-section-title">Refactored Code Template</div>
+                <pre class="code-output"><code id="review-code-output">// Refactored code output</code></pre>
+                <button class="btn btn-secondary btn-sm btn-copy" id="btn-copy-review-code">Copy Code</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Chat Send Bar (Shared for Tutor Chat page) -->
+      <footer class="chat-input-area" id="chat-input-bar">
+        <form class="chat-input-form" id="chat-form">
+          <textarea id="chat-message-input" class="chat-textarea" rows="1" placeholder="Type a DSA question or ask to explain the topic..." required></textarea>
+          <button type="submit" class="btn btn-primary btn-icon" id="btn-send-chat" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Session Summary Modal Overlay -->
+  <div class="modal-overlay hidden" id="summary-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Session Learning Summary</h2>
+        <button class="close-modal" id="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-summary-content">
+        <!-- Summarization details are injected dynamically -->
+        <div class="loader-spinner"></div>
+        <p class="text-center">Compiling your learning session achievements...</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-modal-close-action">Keep Studying</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
